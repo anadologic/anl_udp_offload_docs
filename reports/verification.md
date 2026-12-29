@@ -2,11 +2,11 @@
 
 [Overview](../README.md) · [Questa results](questa.csv)
 
-**29 December 2026 · Engineering preview** — 15 Questa runs passed. All three routed board configurations met their timing constraints. The Nexys A7 passed the mixed-traffic UDP test at 10 and 100 Mb/s. AX7101 and AXKU3 hardware results are pending.
+**29 December 2026 · Engineering preview** — 18 Questa runs passed. All three routed board configurations met their timing constraints. The Nexys A7 passed the mixed-traffic UDP test at 10 and 100 Mb/s. AX7101 and AXKU3 hardware results are pending.
 
 ## Simulation
 
-QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 15 transcripts and the compilation summary ended with zero errors and zero warnings.
+QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 18 transcripts and the compilation summary ended with zero errors and zero warnings.
 
 | Test | Runs | Checks |
 | --- | ---: | --- |
@@ -18,6 +18,7 @@ QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model
 | Companion GMII/MII MAC | 3 | 10, 100 and 1,000 Mb/s |
 | Companion RGMII adapter and MAC | 3 | 10, 100 and 1,000 Mb/s at the parallel DDR edge interface |
 | GMII burst | 1 | 800 UDP echoes and one ARP reply through both MAC directions. The source used a 96-bit interframe gap at 1 Gb/s. |
+| GMII/MII mixed traffic | 3 | At each of 10, 100 and 1,000 Mb/s the MAC accepted 609 frames and filtered 288 foreign destinations with no overflow. The test checked one ARP reply and 512 UDP echoes byte for byte, including padding and FCS. |
 | RMII mixed traffic | 2 | 512 UDP echoes at 100 Mb/s per run with unrelated unicast, EtherType, IP, broadcast and ARP frames. One run used MAC destination filtering and one used the UDP engine for filtering. Both passed in simulation. |
 
 Each of the eight individual media rate runs checked the preamble, delimiter, Ethernet addresses, packet contents, pad and FCS. The MAC rejected a corrupted FCS. A second frame had a valid FCS and invalid UDP checksum, which the UDP receiver discarded. The RGMII adapter tests cover paired edges and nibble repetition. Pad timing, PHY negotiation, cable behavior and sustained hardware throughput require board measurements.
