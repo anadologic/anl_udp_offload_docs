@@ -2,11 +2,11 @@
 
 [Overview](../README.md) · [Questa results](questa.csv)
 
-**29 December 2026 · Engineering preview** — 13 Questa runs passed. All three routed board configurations met their timing constraints. Physical UDP testing is pending.
+**29 December 2026 · Engineering preview** — 15 Questa runs passed. All three routed board configurations met their timing constraints. The Nexys A7 passed the mixed-traffic UDP test at 10 and 100 Mb/s. AX7101 and AXKU3 hardware results are pending.
 
 ## Simulation
 
-QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 13 transcripts and the compilation summary ended with zero errors and zero warnings.
+QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 15 transcripts and the compilation summary ended with zero errors and zero warnings.
 
 | Test | Runs | Checks |
 | --- | ---: | --- |
@@ -18,6 +18,7 @@ QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model
 | Companion GMII/MII MAC | 3 | 10, 100 and 1,000 Mb/s |
 | Companion RGMII adapter and MAC | 3 | 10, 100 and 1,000 Mb/s at the parallel DDR edge interface |
 | GMII burst | 1 | 800 UDP echoes and one ARP reply through both MAC directions. The source used a 96-bit interframe gap at 1 Gb/s. |
+| RMII mixed traffic | 2 | 512 UDP echoes at 100 Mb/s per run with unrelated unicast, EtherType, IP, broadcast and ARP frames. One run used MAC destination filtering and one used the UDP engine for filtering. Both passed in simulation. |
 
 Each of the eight individual media rate runs checked the preamble, delimiter, Ethernet addresses, packet contents, pad and FCS. The MAC rejected a corrupted FCS. A second frame had a valid FCS and invalid UDP checksum, which the UDP receiver discarded. The RGMII adapter tests cover paired edges and nibble repetition. Pad timing, PHY negotiation, cable behavior and sustained hardware throughput require board measurements.
 
@@ -36,7 +37,7 @@ These numbers include the native UDP echo application, MAC, PHY management, boar
 
 | Board | App clock | LUTs | Registers | BRAM tiles | Setup slack | Hold slack | Pulse width slack |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Nexys A7-100T | 50 MHz | 4,497 | 6,398 | 4.5 | +1.674 ns | +0.030 ns | +3.000 ns |
+| Nexys A7-100T | 50 MHz | 4,488 | 6,316 | 4.5 | +2.338 ns | +0.006 ns | +3.000 ns |
 | AX7101 Ethernet4 | 100 MHz | 4,713 | 7,540 | 10.5 | +0.669 ns | +0.042 ns | +0.264 ns |
 | AXKU3 | 100 MHz | 5,015 | 8,111 | 10.5 | +0.108 ns | +0.010 ns | +0.333 ns |
 
@@ -44,6 +45,6 @@ The UDP engine stays in the application clock domain. The tri-speed examples reg
 
 Vivado flags two critical CDC-13 paths on AX7101 and five on AXKU3. Each runs from the PHY manager's registered speed selection to a BUFGCTRL select input. The boards use the existing MAC clock-switching logic with stable speed before session release and a 15 ns select-path bound. The two multiplexers on AXKU3 account for four physical select pins, one reported under two clock relationships. These findings remain visible. No reported critical crossing enters UDP logic. The least bus skew margins were +2.978 ns and +3.209 ns respectively. The AX7101 MII clock comes from U16 using the existing non-dedicated route to the clock selector, which raises PLCK-12. The other board DRC warnings concern generated debug logic.
 
-Preserve the link-down clock handover procedure. Repeat timing and crossing review for a new board, tool version or placement, particularly given the AXKU3 hold margin. This is an implementation review for the reference builds. Independent sign-off of a customer's integration is outside its scope.
+Preserve the link-down clock handover procedure. Repeat timing and crossing review for a new board, tool version or placement, particularly given the small Nexys A7 and AXKU3 hold margins. This is an implementation review for the reference builds. Independent sign-off of a customer's integration is outside its scope.
 
-[Hardware plan and status](validation.md)
+[Hardware validation](validation.md)

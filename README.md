@@ -4,9 +4,9 @@
 
 `anl_udp_offload` · **Engineering preview** · 29 December 2026
 
-[Native integration](docs/native.md) · [AXI4-Lite registers](docs/axil.md) · [Verification and timing](reports/verification.md) · [Hardware plan](reports/validation.md)
+[Native integration](docs/native.md) · [AXI4-Lite registers](docs/axil.md) · [Verification and timing](reports/verification.md) · [Hardware validation](reports/validation.md)
 
-The RTL has passed simulation and the reference designs have been implemented in Vivado. Physical UDP validation is pending. This preview makes no measured hardware throughput claim.
+The Nexys A7 passed UDP echo tests at 10 and 100 Mb/s, including mixed Ethernet traffic. All 15 Questa runs passed. AX7101 and AXKU3 hardware tests and sustained throughput measurements are pending.
 
 ```mermaid
 flowchart LR

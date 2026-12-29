@@ -1,0 +1,7 @@
+test,mbps,window,passes,udp_echoes,payload_bytes_each_way,unrelated_sent,negative_probes,fpga_udp_tx,fpga_fault_cycles,mac_rx,mac_tx,mac_filtered,phy_errors,rx_length_errors,fcs_errors,overflows,tx_rejects,nic_rx_unicast,nic_tx_unicast,nic_rx_errors,nic_tx_errors,nic_rx_discards,nic_tx_discards,capture_drops,result
+raw,100,8,20,29460,21682560,0,3,29460,2,29525,29462,0,0,0,0,0,0,29462,29464,0,0,0,0,0,PASS
+raw,10,8,20,29460,21682560,0,3,29460,2,29575,29462,0,0,0,0,0,0,29462,29464,0,0,0,0,0,PASS
+mixed,100,8,20,29460,21682560,22094,3,29460,2,51611,29462,0,0,0,0,0,0,29462,47876,0,0,0,0,0,PASS
+mixed,10,8,20,29460,21682560,22094,3,29460,2,51685,29462,0,0,0,0,0,0,29462,47876,0,0,0,0,0,PASS
+sockets,100,1,3,4419,3252384,0,0,4419,0,4440,4420,0,0,0,0,0,0,,,,,,,,PASS
+sockets,10,1,3,4419,3252384,0,0,4419,0,4457,4420,0,0,0,0,0,0,,,,,,,,PASS
