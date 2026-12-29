@@ -37,7 +37,7 @@ These numbers include the native UDP echo application, MAC, PHY management, boar
 
 | Board | App clock | LUTs | Registers | BRAM tiles | Setup slack | Hold slack | Pulse width slack |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Nexys A7-100T | 50 MHz | 4,488 | 6,316 | 4.5 | +2.338 ns | +0.006 ns | +3.000 ns |
+| Nexys A7-100T | 50 MHz | 4,471 | 6,398 | 4.5 | +1.525 ns | +0.030 ns | +3.000 ns |
 | AX7101 Ethernet4 | 100 MHz | 4,713 | 7,540 | 10.5 | +0.669 ns | +0.042 ns | +0.264 ns |
 | AXKU3 | 100 MHz | 5,015 | 8,111 | 10.5 | +0.108 ns | +0.010 ns | +0.333 ns |
 

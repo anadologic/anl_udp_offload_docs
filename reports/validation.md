@@ -26,13 +26,15 @@ A Windows PC connected directly to the LAN8720A. Vivado programmed FPGA RAM over
 
 The raw tests checked ARP, ICMP echo and Ethernet replies through padding, including IPv4 and UDP checksums. The PC allowed up to eight outstanding UDP requests. At each speed a bad IPv4 checksum, a bad UDP checksum and a closed port produced no reply. The two bad checksums accounted for the two recorded fault cycles per raw test. The closed port was filtered. The PHY, receive length, FCS, overflow and TX reject counters stayed clear.
 
-The mixed run added 22,094 unrelated frames per speed. They included unicast traffic for a different station, an unrelated EtherType, broadcast UDP, correct IP with wrong MAC, correct MAC with wrong IP and an unrelated ARP request. The receive counts covered the injected traffic. Only the intended requests produced replies. Both raw and mixed runs recorded zero NIC errors, discards and capture drops.
+The mixed run added 22,094 unrelated frames per speed. They included unicast traffic for a different station, an unrelated EtherType, broadcast UDP, correct IP with wrong MAC, correct MAC with wrong IP and an unrelated ARP request. The test required at least 16,571 foreign-destination drops and at least 34,988 frames accepted by the MAC. The MAC recorded 16,620 drops at 100 Mb/s and 16,666 at 10 Mb/s. The remaining 5,523 injected background frames per speed passed the MAC and were silent at the protocol layer. Only the intended requests produced replies. Both raw and mixed runs recorded zero NIC errors, discards and capture drops.
 
 The socket fixture changed only the example's IPv4 address to match the host's existing subnet. Windows sockets checked the source IP, port and every payload byte, one request at a time. Four Windows ping requests also returned. Blank NIC fields in the CSV indicate that the socket test used the operating system stack without packet capture. Background traffic contributes to MAC receive counts.
 
 ## Integration finding and recovery
 
-Early Nexys runs with destination filtering in the companion MAC sometimes lost valid replies. Interleaving unrelated unicast frames reproduced the issue after link stabilization. A diagnostic build recorded receive-format events. Both configurations passed simulation. The revised Nexys example passes all MAC-valid frames to the UDP engine, which checks the destination before accepting UDP or learning an ARP peer. This configuration passed the mixed test. The underlying cause in the earlier configuration remains open.
+An earlier Nexys build lost valid frames when the MAC discarded traffic during a read of an older packet. A post-synthesis FIFO test isolated the problem to the [10/100 MAC receive FIFO](https://github.com/anadologic/anl_ethernet_10_100_docs/blob/main/reports/fifo_fix.md). The temporary bypass has been removed. All six measurements above use the corrected MAC with hardware destination filtering enabled. The UDP engine RTL is unchanged.
+
+Replaying the short failing sequence on the corrected routed design returned all 926 expected FIFO words and five UDP echoes. The previous circuit read two extra words and returned three echoes.
 
 A physical cable pull on the earlier build cleared the link and session counters. JTAG observed 100 Mb/s again 4.084 seconds after detecting link loss, including time with the cable out. A fresh 1,473-length sweep passed. The revised images exercised PHY reset and renegotiation at both speeds. The physical cable pull has not been repeated on those images.
 
@@ -42,6 +44,6 @@ These tests establish packet integrity and interoperability on the stated setup.
 
 | Nexys A7 image | SHA-256 |
 | --- | --- |
-| Raw and mixed | `54bdd6958953303e99f8ab514558a15dcccb4a6cd7a6643087d0f94aa61b655b` |
-| Socket fixture | `2894e4bd0c1b6549fafcbfd9c689b2280f84ad7ddc7006a7f6d96fee18b67c78` |
+| Raw and mixed | `426d0c18ad19d6394eb71fd11b5f606f65af2bf3b20cde79597b7eb095416cd2` |
+| Socket fixture | `732835d265bb1393ad97541baba9ebe057fcb1d928d40c81a0e073e0117f270a` |
 | Earlier cable recovery | `d711458e5bde52fe5d3c42eb8e93bc4014049e57267a57509de99bff11006832` |
