@@ -1,0 +1,49 @@
+# UDP verification and implementation
+
+[Overview](../README.md) · [Questa results](questa.csv)
+
+**29 December 2026 · Engineering preview** — 13 Questa runs passed. All three routed board configurations met their timing constraints. Physical UDP testing is pending.
+
+## Simulation
+
+QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 13 transcripts and the compilation summary ended with zero errors and zero warnings.
+
+| Test | Runs | Checks |
+| --- | ---: | --- |
+| Native packet model | 1 | 6,032 commands. All payload lengths 0–1,472 independently in TX and RX, randomized stalls, keep masks, nonzero Ethernet padding, invalid headers, IP and UDP checksums, strict and omitted checksums, computed zero, ARP, gateway, timeout, ping, reset, buffer exhaustion and counters |
+| Echo integration | 1 | 2,625 UDP replies and an ARP reply. Minimum and maximum frame bursts, then a shuffled length sweep. Ingress deadlines use nominal gigabit wire occupancy. Peak mixed-size scheduling delay was 1,561 application cycles. |
+| AXI4-Lite | 1 | AW and W ordering, byte strobes, response stalls, invalid accesses, configuration lock, interrupts, clear behavior and session status |
+| ARP cache | 1 | Two slots, replacement, expiration, unsolicited reply handling, blocked requests, missing gateway and directed broadcast rejection |
+| Companion RMII MAC | 2 | 10 and 100 Mb/s |
+| Companion GMII/MII MAC | 3 | 10, 100 and 1,000 Mb/s |
+| Companion RGMII adapter and MAC | 3 | 10, 100 and 1,000 Mb/s at the parallel DDR edge interface |
+| GMII burst | 1 | 800 UDP echoes and one ARP reply through both MAC directions. The source used a 96-bit interframe gap at 1 Gb/s. |
+
+Each of the eight individual media rate runs checked the preamble, delimiter, Ethernet addresses, packet contents, pad and FCS. The MAC rejected a corrupted FCS. A second frame had a valid FCS and invalid UDP checksum, which the UDP receiver discarded. The RGMII adapter tests cover paired edges and nibble repetition. Pad timing, PHY negotiation, cable behavior and sustained hardware throughput require board measurements.
+
+## Standalone implementation
+
+Vivado 2023.2, XC7A100T-2FGG484, default generics, 100 MHz. These out-of-context runs characterize internal register paths. Top-level pin delays and final clock placement depend on the integration.
+
+| UDP configuration | LUTs | Registers | BRAM tiles | DSPs | Setup slack | Hold slack |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native | 2,662 | 2,869 | 2.5 | 0 | +0.459 ns | +0.098 ns |
+| AXI4-Lite | 3,118 | 3,208 | 2.5 | 0 | +1.281 ns | +0.128 ns |
+
+## Routed validation projects
+
+These numbers include the native UDP echo application, MAC, PHY management, board I/O, packet memories and JTAG debug logic. All three builds exported a bitstream and matching VIO probes. The routed reports show zero routing errors, no missing clocks and no unconstrained internal endpoints.
+
+| Board | App clock | LUTs | Registers | BRAM tiles | Setup slack | Hold slack | Pulse width slack |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nexys A7-100T | 50 MHz | 4,497 | 6,398 | 4.5 | +1.674 ns | +0.030 ns | +3.000 ns |
+| AX7101 Ethernet4 | 100 MHz | 4,713 | 7,540 | 10.5 | +0.669 ns | +0.042 ns | +0.264 ns |
+| AXKU3 | 100 MHz | 5,015 | 8,111 | 10.5 | +0.108 ns | +0.010 ns | +0.333 ns |
+
+The UDP engine stays in the application clock domain. The tri-speed examples register the session and both packet directions at the MAC boundary. This removed the asynchronous RAM control warnings observed in the first AX7101 implementation.
+
+Vivado flags two critical CDC-13 paths on AX7101 and five on AXKU3. Each runs from the PHY manager's registered speed selection to a BUFGCTRL select input. The boards use the existing MAC clock-switching logic with stable speed before session release and a 15 ns select-path bound. The two multiplexers on AXKU3 account for four physical select pins, one reported under two clock relationships. These findings remain visible. No reported critical crossing enters UDP logic. The least bus skew margins were +2.978 ns and +3.209 ns respectively. The AX7101 MII clock comes from U16 using the existing non-dedicated route to the clock selector, which raises PLCK-12. The other board DRC warnings concern generated debug logic.
+
+Preserve the link-down clock handover procedure. Repeat timing and crossing review for a new board, tool version or placement, particularly given the AXKU3 hold margin. This is an implementation review for the reference builds. Independent sign-off of a customer's integration is outside its scope.
+
+[Hardware plan and status](validation.md)
