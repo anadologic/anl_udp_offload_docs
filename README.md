@@ -2,22 +2,15 @@
 
 **Send and receive UDP datagrams directly from FPGA logic.** The application provides a destination IP address, UDP ports, length and payload. The engine handles address resolution, Ethernet framing above the MAC, IPv4 and UDP checksums, destination filtering and replies to ping.
 
-`anl_udp_offload` · **Engineering preview** · 29 December 2026
+`anl_udp_offload` · **Version 1.0.0** · 29 December 2026
+
+[Product datasheet (PDF)](docs/anl_udp_offload_datasheet.pdf) · [Release notes](CHANGELOG.md)
 
 [Native integration](docs/native.md) · [AXI4-Lite registers](docs/axil.md) · [Verification and timing](reports/verification.md) · [Hardware validation](reports/validation.md)
 
 All 21 Questa tests passed. The [hardware tests](reports/validation.md) covered UDP echo, mixed Ethernet traffic and Windows sockets on Nexys A7 and AXKU3. AX7101 GMII/MII coverage is limited to simulation and routed timing. Sustained throughput has not been measured.
 
-```mermaid
-flowchart LR
-    A["FPGA application"] <-->|"Payload and descriptor"| B["UDP TX and RX"]
-    B <--> C["IPv4 and checksums"]
-    D["ICMP echo"] <--> C
-    C <--> E["Ethernet frame streams"]
-    F["ARP cache and resolver"] <--> E
-    E <-->|"32-bit AXI4-Stream"| G["Ethernet MAC"]
-    G <--> H["PHY"]
-```
+![UDP transmit and receive paths between the application and a separately supplied Ethernet MAC](docs/images/architecture.svg)
 
 ## Hardware validation
 

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1030" height="404" viewBox="0 0 515 202" role="img"><title>Seven-byte TX. Edge 1 accepts a descriptor, edge 2 accepts four bytes, edge 3 stalls and edge 4 accepts three bytes with TLAST.</title>
+<rect x="0" y="0" width="515" height="202" rx="0" fill="#F1F6F7"/>
+<rect x="103" y="7" width="78" height="23" rx="2" fill="#123641"/>
+<text x="142" y="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#FFFFFF" text-anchor="middle">1   Descriptor</text>
+<rect x="103" y="33" width="78" height="160" rx="2" fill="#FFFFFF"/>
+<path d="M142 33 L142 193" stroke="#C9DDE1" stroke-width="0.6" fill="none"/>
+<rect x="183" y="7" width="78" height="23" rx="2" fill="#123641"/>
+<text x="222" y="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#FFFFFF" text-anchor="middle">2   4 bytes</text>
+<rect x="183" y="33" width="78" height="160" rx="2" fill="#FFFFFF"/>
+<path d="M222 33 L222 193" stroke="#C9DDE1" stroke-width="0.6" fill="none"/>
+<rect x="263" y="7" width="78" height="23" rx="2" fill="#95470D"/>
+<text x="302" y="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#FFFFFF" text-anchor="middle">3   Stall</text>
+<rect x="263" y="33" width="78" height="160" rx="2" fill="#FEF3E7"/>
+<path d="M302 33 L302 193" stroke="#C9DDE1" stroke-width="0.6" fill="none"/>
+<rect x="343" y="7" width="78" height="23" rx="2" fill="#123641"/>
+<text x="382" y="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#FFFFFF" text-anchor="middle">4   3 bytes</text>
+<rect x="343" y="33" width="78" height="160" rx="2" fill="#D9F5F1"/>
+<path d="M382 33 L382 193" stroke="#C9DDE1" stroke-width="0.6" fill="none"/>
+<rect x="423" y="7" width="78" height="23" rx="2" fill="#123641"/>
+<text x="462" y="22" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#FFFFFF" text-anchor="middle">5   Idle</text>
+<rect x="423" y="33" width="78" height="160" rx="2" fill="#FFFFFF"/>
+<path d="M462 33 L462 193" stroke="#C9DDE1" stroke-width="0.6" fill="none"/>
+<text x="11" y="50" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.9" fill="#123641" text-anchor="start">clk</text>
+<path d="M102 52 L142 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M142 52 L142 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M142 42 L182 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M182 42 L182 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M182 52 L222 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M222 52 L222 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M222 42 L262 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M262 42 L262 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M262 52 L302 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M302 52 L302 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M302 42 L342 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M342 42 L342 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M342 52 L382 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M382 52 L382 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M382 42 L422 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M422 42 L422 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M422 52 L462 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M462 52 L462 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M462 42 L502 42" stroke="#123641" stroke-width="1.1" fill="none"/>
+<path d="M502 42 L502 52" stroke="#123641" stroke-width="1.1" fill="none"/>
+<text x="11" y="72" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.9" fill="#123641" text-anchor="start">tx_desc_valid_i</text>
+<path d="M102 64 L182 64" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 74 L262 74" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 64 L182 74" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M262 74 L342 74" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M342 74 L422 74" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 74 L502 74" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<text x="11" y="94" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.9" fill="#123641" text-anchor="start">tx_desc_ready_o</text>
+<path d="M102 86 L182 86" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 96 L262 96" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 86 L182 96" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M262 96 L342 96" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M342 96 L422 96" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 96 L502 96" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<text x="11" y="116" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.9" fill="#123641" text-anchor="start">TVALID</text>
+<path d="M102 118 L182 118" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 108 L262 108" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 108 L182 118" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M262 108 L342 108" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M342 108 L422 108" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 118 L502 118" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 108 L422 118" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<text x="11" y="138" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.9" fill="#123641" text-anchor="start">TREADY</text>
+<path d="M102 140 L182 140" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 130 L262 130" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 130 L182 140" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M262 140 L342 140" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M262 130 L262 140" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M342 130 L422 130" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M342 130 L342 140" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 140 L502 140" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 130 L422 140" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<text x="11" y="160" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.9" fill="#123641" text-anchor="start">TLAST</text>
+<path d="M102 162 L182 162" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M182 162 L262 162" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M262 152 L342 152" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M262 152 L262 162" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M342 152 L422 152" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 162 L502 162" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<path d="M422 152 L422 162" stroke="#006F75" stroke-width="1.6" fill="none"/>
+<text x="11" y="182" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="8.9" fill="#123641" text-anchor="start">Data / keep</text>
+<rect x="107" y="170" width="70" height="17" rx="2" fill="#FFFFFF"/>
+<text x="142" y="182" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="middle">-</text>
+<rect x="187" y="170" width="70" height="17" rx="2" fill="#FFFFFF"/>
+<text x="222" y="182" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="middle">B0..3 / 1111</text>
+<rect x="267" y="170" width="70" height="17" rx="2" fill="#FEF3E7"/>
+<text x="302" y="182" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#95470D" text-anchor="middle">B4..6 / 0111</text>
+<rect x="347" y="170" width="70" height="17" rx="2" fill="#D9F5F1"/>
+<text x="382" y="182" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="middle">B4..6 / 0111</text>
+<rect x="427" y="170" width="70" height="17" rx="2" fill="#FFFFFF"/>
+<text x="462" y="182" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="8.5" fill="#123641" text-anchor="middle">-</text>
+</svg>

@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Questa results](questa.csv)
 
-**29 December 2026 · Engineering preview** — 21 Questa runs passed. All three routed board configurations met their timing constraints. The [hardware tests](validation.md) passed on Nexys A7 at 10 and 100 Mb/s and on AXKU3 at 10, 100 and 1,000 Mb/s. The GMII/MII integration passed simulation, and the AX7101 build met routed timing. UDP operation on AX7101 hardware remains unverified.
+**29 December 2026 · Version 1.0.0** — 21 Questa runs passed. All three routed board configurations met their timing constraints. The [hardware tests](validation.md) passed on Nexys A7 at 10 and 100 Mb/s and on AXKU3 at 10, 100 and 1,000 Mb/s. The GMII/MII integration passed simulation, and the AX7101 build met routed timing. UDP operation on AX7101 hardware remains unverified.
 
 ## Simulation
 

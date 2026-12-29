@@ -39,7 +39,9 @@ Both stream pairs use 32-bit `TDATA`, 4-bit `TKEEP`, `TLAST`, `TVALID` and `TREA
 2. For lengths 1–1,472 transfer exactly one payload packet ending in TLAST. A zero-length descriptor completes without a data beat.
 3. Send the next descriptor when ready. Each direction preserves order. The two directions operate independently.
 
-For a seven-byte payload use two transfers with keeps 1111 and 0111. Assert TLAST on the second. A malformed mask, excessive size or length mismatch causes one rejection when TLAST arrives. Terminate even a rejected nonempty packet. An unterminated stream needs a final beat or reset.
+![Seven-byte TX with a four-byte transfer, one stall and a final three-byte transfer](images/timing.svg)
+
+The TX input processes up to two payload bytes per clock. A four-byte transfer occupies two cycles internally. Check TREADY for every beat. For a seven-byte payload use two transfers with keeps 1111 and 0111. Assert TLAST on the second. A malformed mask, excessive size or length mismatch causes one rejection when TLAST arrives. Terminate even a rejected nonempty packet. An unterminated stream needs a final beat or reset.
 
 TX buffers data and calculates a mandatory UDP checksum over the pseudo-header, header and payload. A computed zero transmits as 0xFFFF. A TX event means the MAC accepted the complete frame. UDP has no end-to-end delivery acknowledgment. RX publishes packets only after validating their complete length, IPv4 header and transport checksum. A received UDP checksum of zero denotes omission and is subject to the configured policy.
 
@@ -48,7 +50,7 @@ TX buffers data and calculates a mandatory UDP checksum over the pseudo-header, 
 | Generic | Default | Supported values |
 | --- | ---: | --- |
 | `C_PORTS` | 4 | 1–32, sharing one RX stream |
-| `C_CLK_HZ` | 100000000 | Application clock in Hz, use a whole multiple of 1,000 for exact millisecond timers |
+| `C_CLK_HZ` | 100000000 | Application clock in Hz, minimum 1,000. Use a whole multiple of 1,000 for exact millisecond timers |
 | `C_ARP_ENTRIES` | 8 | 1–32 |
 | `C_ARP_RETRY_MS` | 1000 | 1–5,000 ms between attempts |
 | `C_ARP_ATTEMPTS` | 3 | 1–16 requests total |
