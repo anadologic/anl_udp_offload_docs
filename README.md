@@ -6,7 +6,7 @@
 
 [Native integration](docs/native.md) · [AXI4-Lite registers](docs/axil.md) · [Verification and timing](reports/verification.md) · [Hardware validation](reports/validation.md)
 
-AXKU3 passed UDP echo and mixed-traffic tests over RGMII at 10, 100 and 1,000 Mb/s. Nexys A7 passed at 10 and 100 Mb/s over RMII. All 21 Questa runs passed. AX7101 hardware validation and sustained throughput measurements remain pending.
+All 21 Questa tests passed. The [hardware tests](reports/validation.md) covered UDP echo, mixed Ethernet traffic and Windows sockets on Nexys A7 and AXKU3. AX7101 GMII/MII coverage is limited to simulation and routed timing. Sustained throughput has not been measured.
 
 ```mermaid
 flowchart LR
@@ -18,6 +18,16 @@ flowchart LR
     E <-->|"32-bit AXI4-Stream"| G["Ethernet MAC"]
     G <--> H["PHY"]
 ```
+
+## Hardware validation
+
+| [Nexys A7 · RMII](reports/validation.md#nexys-a7-bench) | [AXKU3 · RGMII](reports/validation.md#axku3-rgmii-bench) |
+| :---: | :---: |
+| <a href="docs/images/nexys-a7-rmii.jpg"><img src="docs/images/nexys-a7-rmii.jpg" width="180" alt="Powered Nexys A7 with Ethernet and USB connected and link LEDs lit."></a> | <a href="docs/images/axku3-rgmii.jpg"><img src="docs/images/axku3-rgmii.jpg" width="180" alt="Powered AXKU3 with the onboard Ethernet jack, JTAG ribbon and UART connected."></a> |
+| 10 and 100 Mb/s | 10, 100 and 1,000 Mb/s |
+| [126,678 verified UDP echoes](reports/nexys_a7.csv) | [279,870 verified UDP echoes](reports/axku3.csv) |
+
+Select a photo for the original image or a board name for the measured results. The examples use separately licensed AnadoLogic MACs. The UDP core can also connect to a [compatible frame interface](docs/native.md#connecting-the-mac).
 
 ## Integration choices
 

@@ -7,12 +7,19 @@
 | Board | Media connection | Application clock | Link speeds | UDP bench status |
 | --- | --- | ---: | --- | --- |
 | Nexys A7-100T | LAN8720A, RMII | 50 MHz | 10, 100 Mb/s | Raw, mixed and socket tests passed |
-| AX7101 | Ethernet4, GMII/MII | 100 MHz | 10, 100, 1,000 Mb/s | Pending |
 | AXKU3 with ACKU3 | RGMII, V23 RXC variant | 100 MHz | 10, 100, 1,000 Mb/s | Raw, mixed, socket and cable recovery tests passed |
+| AX7101 | Ethernet4, GMII/MII | 100 MHz | 10, 100, 1,000 Mb/s | [Simulation and routed timing only](verification.md) |
+
+The photographs show the bench connections. The linked CSV files pair the PC measurements with FPGA counters for each run. Both board applications used the native UDP interface. The AXI4-Lite wrapper was tested in Questa.
 
 The reference application echoes accepted UDP datagrams on ports 5000–5003. Each board uses a distinct address on the isolated 192.168.50.0/24 network. The Nexys A7 uses .11, AX7101 uses .12 and AXKU3 uses .13. No external memory or software stack runs on the FPGA.
 
 ## AXKU3 RGMII bench
+
+<p align="center">
+  <a href="../docs/images/axku3-rgmii.jpg"><img src="../docs/images/axku3-rgmii.jpg" width="288" alt="AXKU3 with Ethernet connected to the onboard RJ45 jack beside UART, a JTAG ribbon and a power lead."></a><br>
+  AXKU3 with ACKU3 module · Onboard RJ45 · RGMII
+</p>
 
 The AXKU3 carrier and ACKU3 module ran the UDP engine with the native `anl_ethernet_10_100_1000` v1.0.0 MAC (revision `9705c72`). The FPGA identified the JL21xx PHY at MDIO address 1 with ID `0x937C4032`. The PC and PHY agreed on full duplex at each speed. An independent FPGA counter measured the incoming RGMII clock on V23 over 1 ms intervals.
 
@@ -46,6 +53,13 @@ A second image changed only the example IPv4 address to match the PC's existing 
 After the final speed change, automatic negotiation restored the 1,000 Mb/s full-duplex link. Windows resolved the expected station MAC and received all four ping replies, each in under 1 ms. These measurements establish packet integrity and interoperability. Sustained bidirectional throughput remains unmeasured.
 
 ## Nexys A7 bench
+
+<p align="center">
+  <a href="../docs/images/nexys-a7-rmii.jpg"><img src="../docs/images/nexys-a7-rmii.jpg" width="288" alt="Nexys A7-100T connected by USB and Ethernet with the Ethernet link indicators illuminated."></a><br>
+  Nexys A7-100T · LAN8720A · RMII
+</p>
+
+The UDP engine used the separately licensed `anl_ethernet_10_100` MAC at revision `c3d1352`, which includes the receive FIFO correction described below.
 
 The PC verified **126,678 UDP echoes** and 93,235,008 payload bytes in each direction across the six runs below. All six runs passed. The FPGA UDP transmit counter matched the host in each run.
 
