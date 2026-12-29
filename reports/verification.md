@@ -2,11 +2,11 @@
 
 [Overview](../README.md) · [Questa results](questa.csv)
 
-**29 December 2026 · Engineering preview** — 18 Questa runs passed. All three routed board configurations met their timing constraints. The Nexys A7 passed the mixed-traffic UDP test at 10 and 100 Mb/s. AX7101 and AXKU3 hardware results are pending.
+**29 December 2026 · Engineering preview** — 21 Questa runs passed. All three routed board configurations met their timing constraints. The [hardware tests](validation.md) passed on Nexys A7 at 10 and 100 Mb/s and on AXKU3 at 10, 100 and 1,000 Mb/s. AX7101 hardware validation remains pending.
 
 ## Simulation
 
-QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 18 transcripts and the compilation summary ended with zero errors and zero warnings.
+QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 21 transcripts and the compilation summary ended with zero errors and zero warnings.
 
 | Test | Runs | Checks |
 | --- | ---: | --- |
@@ -19,9 +19,10 @@ QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model
 | Companion RGMII adapter and MAC | 3 | 10, 100 and 1,000 Mb/s at the parallel DDR edge interface |
 | GMII burst | 1 | 800 UDP echoes and one ARP reply through both MAC directions. The source used a 96-bit interframe gap at 1 Gb/s. |
 | GMII/MII mixed traffic | 3 | At each of 10, 100 and 1,000 Mb/s the MAC accepted 609 frames and filtered 288 foreign destinations with no overflow. The test checked one ARP reply and 512 UDP echoes byte for byte, including padding and FCS. |
+| RGMII mixed traffic | 3 | The same 897-frame input sequence passed through the DDR adapter and tri-speed MAC at each rate. The checker compared both transmit edges at 1,000 Mb/s and verified repeated nibbles at 10 and 100 Mb/s. All 512 UDP echoes and the ARP reply matched at every speed. |
 | RMII mixed traffic | 2 | 512 UDP echoes at 100 Mb/s per run with unrelated unicast, EtherType, IP, broadcast and ARP frames. One run used MAC destination filtering and one used the UDP engine for filtering. Both passed in simulation. |
 
-Each of the eight individual media rate runs checked the preamble, delimiter, Ethernet addresses, packet contents, pad and FCS. The MAC rejected a corrupted FCS. A second frame had a valid FCS and invalid UDP checksum, which the UDP receiver discarded. The RGMII adapter tests cover paired edges and nibble repetition. Pad timing, PHY negotiation, cable behavior and sustained hardware throughput require board measurements.
+Each of the eight individual media rate runs checked the preamble, delimiter, Ethernet addresses, packet contents, pad and FCS. The MAC rejected a corrupted FCS. A second frame had a valid FCS and invalid UDP checksum, which the UDP receiver discarded. Simulation covers the RGMII adapter at its parallel boundary. The AXKU3 measurements cover the physical interface, PHY negotiation and cable recovery. Sustained throughput remains unmeasured.
 
 ## Standalone implementation
 
@@ -41,6 +42,8 @@ These numbers include the native UDP echo application, MAC, PHY management, boar
 | Nexys A7-100T | 50 MHz | 4,471 | 6,398 | 4.5 | +1.525 ns | +0.030 ns | +3.000 ns |
 | AX7101 Ethernet4 | 100 MHz | 4,713 | 7,540 | 10.5 | +0.669 ns | +0.042 ns | +0.264 ns |
 | AXKU3 | 100 MHz | 5,015 | 8,111 | 10.5 | +0.108 ns | +0.010 ns | +0.333 ns |
+
+The separate AXKU3 socket image met setup, hold and pulse width with +0.111 ns, +0.013 ns and +0.333 ns slack. The smallest bus skew margin was +3.192 ns. The five clock-select paths described below were unchanged in scope. The [hardware report](validation.md) identifies both AXKU3 bitstreams.
 
 The UDP engine stays in the application clock domain. The tri-speed examples register the session and both packet directions at the MAC boundary. This removed the asynchronous RAM control warnings observed in the first AX7101 implementation.
 

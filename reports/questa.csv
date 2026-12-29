@@ -4,15 +4,18 @@ tb_axil,PASS,2415,0,0,"tb_axil independent channel order, stalls, byte enables, 
 tb_echo,PASS,11737765,0,0,"tb_echo 2625 UDP echoes and ARP, gigabit-paced ingress"
 tb_mac_RATE1000_MIXEDtrue,PASS,3603804,0,0,tb_mac RMII=false RGMII=false Mb/s=1000 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE1000_RGMIItrue,PASS,59252,0,0,"tb_mac RMII=false RGMII=true Mb/s=1000 ARP, ping, UDP, negative CRC and checksum"
+tb_mac_RATE1000_RGMIItrue_MIXEDtrue,PASS,3603804,0,0,tb_mac RMII=false RGMII=true Mb/s=1000 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE1000_RMIIfalse,PASS,59252,0,0,"tb_mac RMII=false RGMII=false Mb/s=1000 ARP, ping, UDP, negative CRC and checksum"
 tb_mac_RATE100_MIXEDtrue,PASS,35828540,0,0,tb_mac RMII=false RGMII=false Mb/s=100 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE100_RGMIItrue,PASS,371660,0,0,"tb_mac RMII=false RGMII=true Mb/s=100 ARP, ping, UDP, negative CRC and checksum"
+tb_mac_RATE100_RGMIItrue_MIXEDtrue,PASS,35828540,0,0,tb_mac RMII=false RGMII=true Mb/s=100 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE100_RMIIfalse,PASS,371660,0,0,"tb_mac RMII=false RGMII=false Mb/s=100 ARP, ping, UDP, negative CRC and checksum"
 tb_mac_RATE100_RMIItrue,PASS,386150,0,0,"tb_mac RMII=true RGMII=false Mb/s=100 ARP, ping, UDP, negative CRC and checksum"
 tb_mac_RATE100_RMIItrue_MIXEDtrue,PASS,35841790,0,0,tb_mac RMII=true RGMII=false Mb/s=100 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE100_RMIItrue_MIXEDtrue_FILTER_IN_UDPtrue,PASS,35841790,0,0,tb_mac RMII=true RGMII=false Mb/s=100 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE10_MIXEDtrue,PASS,358091800,0,0,tb_mac RMII=false RGMII=false Mb/s=10 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE10_RGMIItrue,PASS,3511800,0,0,"tb_mac RMII=false RGMII=true Mb/s=10 ARP, ping, UDP, negative CRC and checksum"
+tb_mac_RATE10_RGMIItrue_MIXEDtrue,PASS,358091800,0,0,tb_mac RMII=false RGMII=true Mb/s=10 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE10_RMIIfalse,PASS,3511800,0,0,"tb_mac RMII=false RGMII=false Mb/s=10 ARP, ping, UDP, negative CRC and checksum"
 tb_mac_RATE10_RMIItrue,PASS,3434090,0,0,"tb_mac RMII=true RGMII=false Mb/s=10 ARP, ping, UDP, negative CRC and checksum"
 tb_mac_STRESStrue,PASS,3874876,0,0,"tb_mac 800 UDP echoes through 1 Gb/s GMII, minimum input IFG"

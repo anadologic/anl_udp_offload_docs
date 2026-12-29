@@ -6,7 +6,7 @@
 
 [Native integration](docs/native.md) · [AXI4-Lite registers](docs/axil.md) · [Verification and timing](reports/verification.md) · [Hardware validation](reports/validation.md)
 
-The Nexys A7 passed UDP echo tests at 10 and 100 Mb/s, including mixed Ethernet traffic. All 18 Questa runs passed. AX7101 and AXKU3 hardware tests and sustained throughput measurements are pending.
+AXKU3 passed UDP echo and mixed-traffic tests over RGMII at 10, 100 and 1,000 Mb/s. Nexys A7 passed at 10 and 100 Mb/s over RMII. All 21 Questa runs passed. AX7101 hardware validation and sustained throughput measurements remain pending.
 
 ```mermaid
 flowchart LR
