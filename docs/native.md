@@ -50,7 +50,7 @@ TX buffers data and calculates a mandatory UDP checksum over the pseudo-header, 
 | Generic | Default | Supported values |
 | --- | ---: | --- |
 | `C_PORTS` | 4 | 1–32, sharing one RX stream |
-| `C_CLK_HZ` | 100000000 | Application clock in Hz, minimum 1,000. Use a whole multiple of 1,000 for exact millisecond timers |
+| `C_CLK_HZ` | 100000000 | Application clock in Hz, 1,000 to 400,000,000. Use a whole multiple of 1,000 for exact millisecond timers |
 | `C_ARP_ENTRIES` | 8 | 1–32 |
 | `C_ARP_RETRY_MS` | 1000 | 1–5,000 ms between attempts |
 | `C_ARP_ATTEMPTS` | 3 | 1–16 requests total |

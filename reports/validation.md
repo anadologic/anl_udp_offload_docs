@@ -4,13 +4,15 @@
 
 **29 December 2026** · [AXKU3 measurements](axku3.csv) · [Nexys A7 measurements](nexys_a7.csv)
 
+**Version 1.0.1:** these measurements were made with v1.0.0 and were not repeated. The native engine, the example applications and the native MACs used on the boards are unchanged. All three board images were rebuilt from the v1.0.1 sources with the MAC releases v1.0.0 (10/100) and v1.0.1 (tri-speed). Their FPGA configuration data is identical to the original images.
+
 | Board | Media connection | Application clock | Link speeds | UDP bench status |
 | --- | --- | ---: | --- | --- |
 | Nexys A7-100T | LAN8720A, RMII | 50 MHz | 10, 100 Mb/s | Raw, mixed and socket tests passed |
 | AXKU3 with ACKU3 | RGMII, V23 RXC variant | 100 MHz | 10, 100, 1,000 Mb/s | Raw, mixed, socket and cable recovery tests passed |
 | AX7101 | Ethernet4, GMII/MII | 100 MHz | 10, 100, 1,000 Mb/s | [Simulation and routed timing only](verification.md) |
 
-The photographs show the bench connections. The linked CSV files pair the PC measurements with FPGA counters for each run. Both board applications used the native UDP interface. The AXI4-Lite wrapper was tested in Questa.
+The photographs show the bench connections. The linked CSV files pair the PC measurements with FPGA counters for each run. Both board applications used the native UDP interface. The AXI4-Lite wrapper was tested in simulation.
 
 The reference application echoes accepted UDP datagrams on ports 5000–5003. Each board uses a distinct address on the isolated 192.168.50.0/24 network. The Nexys A7 uses .11, AX7101 uses .12 and AXKU3 uses .13. No external memory or software stack runs on the FPGA.
 

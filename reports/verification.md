@@ -2,18 +2,19 @@
 
 [Overview](../README.md) · [Questa results](questa.csv)
 
-**29 December 2026 · Version 1.0.0** — 21 Questa runs passed. All three routed board configurations met their timing constraints. The [hardware tests](validation.md) passed on Nexys A7 at 10 and 100 Mb/s and on AXKU3 at 10, 100 and 1,000 Mb/s. The GMII/MII integration passed simulation, and the AX7101 build met routed timing. UDP operation on AX7101 hardware remains unverified.
+**30 December 2026 · Version 1.0.1** — All 22 simulations passed in QuestaSim and in Vivado XSim. The core tests also rejected 165 of [172 injected faults](#injected-rtl-faults). All three routed board configurations met their timing constraints. The [hardware tests](validation.md) passed on Nexys A7 at 10 and 100 Mb/s and on AXKU3 at 10, 100 and 1,000 Mb/s. The GMII/MII integration passed simulation, and the AX7101 build met routed timing. UDP operation on AX7101 hardware remains unverified.
 
 ## Simulation
 
-QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 21 transcripts and the compilation summary ended with zero errors and zero warnings.
+QuestaSim 10.7c and Vivado XSim 2023.2 each compiled the design as VHDL-93 and ran the same 22 tests. An independent Python model constructs reference frames using network byte order, one's-complement checksums and a separate CRC32 implementation. Each test compares packet contents or explicitly checks control behavior. All 22 Questa transcripts and the compilation summary ended with zero errors and zero warnings. Merged Questa code coverage of the UDP RTL is **92.74%**. XSim supplies no coverage figure here.
 
 | Test | Runs | Checks |
 | --- | ---: | --- |
-| Native packet model | 1 | 6,032 commands. All payload lengths 0–1,472 independently in TX and RX, randomized stalls, keep masks, nonzero Ethernet padding, invalid headers, IP and UDP checksums, strict and omitted checksums, computed zero, ARP, gateway, timeout, ping, reset, buffer exhaustion and counters |
+| Native packet model | 1 | 6,567 commands. All payload lengths 0–1,472 independently in TX and RX, randomized stalls, every invalid final keep mask, nonzero Ethernet padding, header and address rules, IP, UDP and ICMP checksums, strict and omitted checksums, computed zero, ARP field rules, gateway, retry timing, timeout, ping, arbitration order, reset during every kind of transfer, the bounded wait for a receive slot and counters |
+| AXI4-Lite packet model | 1 | The same 6,567 commands through the wrapper. Register access supplies the configuration and reads the counters, causes and interrupt. |
 | Echo integration | 1 | 2,625 UDP replies and an ARP reply. Minimum and maximum frame bursts, then a shuffled length sweep. Ingress deadlines use nominal gigabit wire occupancy. Peak mixed-size scheduling delay was 1,561 application cycles. |
-| AXI4-Lite | 1 | AW and W ordering, byte strobes, response stalls, invalid accesses, configuration lock, interrupts, clear behavior and session status |
-| ARP cache | 1 | Two slots, replacement, expiration, unsolicited reply handling, blocked requests, missing gateway and directed broadcast rejection |
+| AXI4-Lite registers | 1 | Every register with its reset value and all byte strobes, every unmapped and unaligned address, configuration lock, AW and W ordering, response stalls, session status, and a cause clear stepped across an event |
+| ARP cache | 1 | Learning, replacement, exact lifetime, retries and timeout, wrong and unsolicited replies, reset, gateways, unusable destinations and prefixes of 31 and 32 bits |
 | Companion RMII MAC | 2 | 10 and 100 Mb/s |
 | Companion GMII/MII MAC | 3 | 10, 100 and 1,000 Mb/s |
 | Companion RGMII adapter and MAC | 3 | 10, 100 and 1,000 Mb/s at the parallel DDR edge interface |
@@ -23,6 +24,22 @@ QuestaSim 10.7c compiled the design in VHDL-93 mode. An independent Python model
 | RMII mixed traffic | 2 | 512 UDP echoes at 100 Mb/s per run with unrelated unicast, EtherType, IP, broadcast and ARP frames. One run used MAC destination filtering and one used the UDP engine for filtering. Both passed in simulation. |
 
 Each of the eight individual media rate runs checked the preamble, delimiter, Ethernet addresses, packet contents, pad and FCS. The MAC rejected a corrupted FCS. A second frame had a valid FCS and invalid UDP checksum, which the UDP receiver discarded. Simulation covers the RGMII adapter at its parallel boundary. The AXKU3 measurements cover the physical interface, PHY negotiation and cable recovery. Sustained throughput remains unmeasured.
+
+## Injected RTL faults
+
+For v1.0.1, 172 isolated copies of the RTL each received one fault. The core tests rejected 165 of them.
+
+| Source | Faults | Rejected | Examples |
+| --- | ---: | ---: | --- |
+| Receiver | 68 | 65 | Header, address, port and length rules, checksums, padding, slot handling, bounded wait, state kept after reset |
+| ARP cache | 26 | 26 | Learning rules, replacement, lifetime, retry interval and count, routing decisions |
+| Frame assembly | 19 | 17 | Header fields, checksums, stalls, byte masks, arbitration, reset |
+| Transmit buffer and stream splitter | 21 | 20 | Length and mask errors, stale state after a rejected packet, reset during a transfer |
+| Counters and top level | 9 | 9 | Clear in the cycle of an event, byte totals, retry timing |
+| AXI4-Lite wrapper | 25 | 24 | Byte strobes, configuration lock, access errors, sticky causes, interrupt mask, reset values |
+| Shared functions | 4 | 4 | Checksum carry and unusable host addresses |
+
+The other seven do not change what the core accepts or sends. Four remove one of two overlapping size checks, one removes an alignment check that the exact address decode already covers, and two only change which of two waiting packets goes first in a tie. The v1.0.0 tests rejected 99 of the 172. The new checks found no defect in the RTL.
 
 ## Standalone implementation
 
@@ -51,4 +68,4 @@ Vivado flags two critical CDC-13 paths on AX7101 and five on AXKU3. Each runs fr
 
 Preserve the link-down clock handover procedure. Repeat timing and crossing review for a new board, tool version or placement, particularly given the small Nexys A7 and AXKU3 hold margins. This is an implementation review for the reference builds. Independent sign-off of a customer's integration is outside its scope.
 
-[Hardware validation](validation.md)
+[Hardware validation](validation.md) · [Vivado IP Catalog checks](ip_catalog.md)

@@ -13,6 +13,16 @@
 
 Configuration and interrupt causes survive link loss. The packet queues, ARP cache and counters restart with the session. A global reset also restores configuration defaults.
 
+## Vivado IP Catalog
+
+The customer package contains this wrapper in its `ip/` folder as `anadologic.com:ip:anl_udp_offload_axil:1.0`. Add that folder as an IP repository in Vivado. It appears in the catalog and in block designs as **AnadoLogic UDP/IPv4 Offload**.
+
+* `s_axi` and the four packet streams share the clock `clk` and the active-low reset `rstn`. The interrupt is active high and level sensitive. `session_rstn_o` is an active-low reset output in the same clock domain.
+* The descriptor signals are individual ports.
+* The dialog sets the generics listed under [Parameters and limits](native.md#parameters-and-limits). Set the clock frequency to the actual rate of `clk`, because it determines the ARP timers.
+
+The [package report](../reports/ip_catalog.md) lists the nine AMD families and the checks.
+
 ## Register map
 
 All addresses are hexadecimal offsets. Network settings use the same numeric order as the [native interface](native.md).

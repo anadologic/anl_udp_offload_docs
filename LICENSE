@@ -1,0 +1,188 @@
+AnadoLogic UDP/IPv4 Offload (anl_udp_offload)
+Commercial IP License / Ticari IP Lisansı
+
+Copyright (c) 2026 ANADOLOGIC MUHENDISLIK ARGE SANAYI VE TICARET ANONIM SIRKETI
+All rights reserved. Tüm hakları saklıdır.
+
+Licensor / Lisans Veren
+ANADOLOGIC MUHENDISLIK ARGE SANAYI VE TICARET ANONIM SIRKETI
+Ostim OSB Mahallesi Cevat Dundar Caddesi No:1/1 Ic Kapi No:25 Yenimahalle Ankara Turkiye
+
+
+ENGLISH
+
+1. Purchaser and scope
+
+The Licensee is the person or legal entity identified as the purchaser of
+anl_udp_offload on the Licensor's invoice or order confirmation.
+Individuals and organizations may both purchase the IP. Possession of a copy,
+or access to this text in a public repository, grants no license.
+
+The "IP" means the purchased version of the AnadoLogic UDP/IPv4 Offload
+core, including its native and AXI4-Lite RTL, and the accompanying source
+code, drivers, testbenches, scripts, examples and documentation supplied by
+the Licensor.
+Third-party materials remain subject to their own licenses.
+
+2. Rights granted
+
+Upon purchase, the Licensor grants the Licensee a perpetual, worldwide,
+non-exclusive, non-transferable license to use the IP for any purpose in
+any number of projects, including commercial FPGA and ASIC projects. There
+is no limit on the number of projects, products, product families, units
+produced, sites, locations or employees. No royalties or further license fees
+are due for that use.
+
+The Licensee may exercise the following rights under this license.
+
+  a. Reproduction. Make and store internal copies, including backups, and
+     compile, simulate, verify, synthesize and implement the IP.
+
+  b. Adaptation. Modify the IP, create derivative designs and integrate the
+     original or modified IP into the Licensee's designs.
+
+  c. Distribution of finished products. Manufacture, use, sell and deliver
+     finished products in which the IP is an integral part of the circuitry,
+     device-specific FPGA configuration or executable code. The Licensee
+     must not supply the IP's source files or a separately reusable
+     implementation of the IP. Recipients may operate the product but
+     acquire no license to extract or reuse the IP in another design.
+
+3. No redistribution, resale or sharing
+
+The Licensee must keep the IP confidential. An organization may give access to
+its own employees working on its behalf, at any site or location. If the
+Licensee is an individual, only that individual may access the IP. Every other
+person or entity is a third party, including parent companies, subsidiaries,
+affiliates, contractors and customers, and receives no rights to the IP under
+this license.
+
+Except for the finished products permitted in section 2(c), the Licensee
+must not disclose, publish, share, distribute, resell, rent, sublicense or
+otherwise make the IP available to any third party, in whole or in part.
+This restriction covers original and modified copies, including RTL, source
+code, netlists, design checkpoints, standalone bitstreams and reusable IP
+packages. The Licensee may not assign or transfer this license.
+
+The Licensor retains ownership of the IP and reserves all rights not
+expressly granted. The Licensee retains its rights in its own contributions.
+
+4. No warranty
+
+THE IP IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. To the fullest
+extent permitted by applicable law, the Licensor disclaims all express,
+implied and statutory warranties, including merchantability, fitness for a
+particular purpose, non-infringement and error-free operation.
+
+Test results and examples do not guarantee performance in any design.
+The Licensee is responsible for verifying and validating its products.
+
+5. Limitation of liability
+
+To the fullest extent permitted by applicable law, the Licensor is not liable
+for indirect, incidental, special or consequential damages, or for loss of
+profit, revenue, data, production or business, arising from the IP or this
+license. The Licensor's total liability arising from the IP or this license
+is limited to the amount the Licensee paid the Licensor for the IP.
+
+Nothing in this license excludes or limits any right, obligation or liability
+that applicable law does not allow the parties to exclude or limit, including
+liability for intent or gross negligence where the law so provides.
+
+6. Governing law and jurisdiction
+
+This license is governed by the laws of the Republic of Türkiye. The courts
+and enforcement offices of Ankara have jurisdiction over disputes arising
+from it.
+
+
+TÜRKÇE
+
+1. Alıcı ve kapsam
+
+Lisans Alan, Lisans Verenin faturasında veya sipariş onayında
+anl_udp_offload alıcısı olarak belirtilen gerçek veya tüzel kişidir. IP'yi
+hem bireyler hem de kuruluşlar satın alabilir. Bir kopyaya sahip olmak veya
+bu metne herkese açık bir depodan erişmek lisans hakkı vermez.
+
+"IP", AnadoLogic UDP/IPv4 Offload çekirdeğinin satın alınan sürümünü, bu
+sürümün yerel ve AXI4-Lite arayüzlerine ait RTL kodlarını ve Lisans Verenin
+bunlarla birlikte sağladığı kaynak kodlarını, sürücüleri, test ortamlarını,
+betikleri, örnekleri ve belgeleri kapsar. Üçüncü taraflara ait materyaller kendi lisans
+koşullarına tabidir.
+
+2. Tanınan haklar
+
+Satın alma ile birlikte Lisans Veren, Lisans Alana IP'yi ticari FPGA ve ASIC
+projeleri dâhil her türlü projede, her amaçla ve proje sayısı sınırlaması
+olmaksızın kullanması için dünya çapında geçerli, süresiz, münhasır olmayan
+ve devredilemez bir lisans verir. Proje, ürün, ürün ailesi, üretilen birim,
+işyeri, lokasyon veya çalışan sayısı bakımından herhangi bir sınırlama yoktur.
+Bu kullanım için telif payı (royalty) veya ek lisans ücreti ödenmez.
+
+Lisans Alan bu lisans kapsamında aşağıdaki hakları kullanabilir.
+
+  a. Çoğaltma. Yedekler dâhil şirket içi kullanım için kopyalar oluşturabilir
+     ve saklayabilir. IP'yi derleyebilir, benzetimini yapabilir, doğrulayabilir,
+     sentezleyebilir ve donanımda gerçekleyebilir.
+
+  b. İşleme. IP'yi değiştirebilir, türev tasarımlar oluşturabilir ve IP'yi
+     özgün veya değiştirilmiş hâliyle kendi tasarımlarına entegre edebilir.
+
+  c. Nihai ürünleri yayma. IP'nin devrenin, cihaza özgü FPGA yapılandırmasının
+     veya çalıştırılabilir kodun ayrılmaz bir parçası olduğu nihai ürünleri
+     üretebilir, kullanabilir, satabilir ve teslim edebilir. Lisans Alan,
+     IP'nin kaynak dosyalarını veya bağımsız olarak yeniden kullanılabilecek
+     bir sürümünü sağlayamaz. Ürünü edinenler ürünü çalıştırabilir ancak IP'yi
+     üründen çıkarma veya başka bir tasarımda yeniden kullanma lisansı edinmez.
+
+3. Yeniden dağıtım, satış ve paylaşım yasağı
+
+Lisans Alan, IP'yi gizli tutmalıdır. Bir kuruluş, hangi işyerinde veya
+lokasyonda olursa olsun, yalnızca kendisi adına görev yapan çalışanlarına
+erişim verebilir. Lisans Alan bir bireyse IP'ye yalnızca kendisi erişebilir.
+Ana şirketler, bağlı ortaklıklar, iştirakler, yükleniciler ve müşteriler dâhil
+diğer tüm kişi ve kuruluşlar üçüncü taraftır ve bu lisans kapsamında IP
+üzerinde herhangi bir hak edinmezler.
+
+Lisans Alan, 2(c) maddesinde izin verilen nihai ürünler dışında IP'nin
+tamamını veya bir kısmını üçüncü taraflara açıklayamaz, yayımlayamaz,
+onlarla paylaşamaz, dağıtamaz, yeniden satamaz, kiralayamaz, alt lisans
+veremez veya başka bir şekilde üçüncü tarafların erişimine sunamaz.
+Bu yasak RTL kodları, kaynak kodları, bağlantı listeleri (netlist), tasarım
+kontrol noktası dosyaları, bağımsız FPGA bit akışları ve yeniden kullanılabilir
+IP paketleri dâhil olmak üzere özgün ve değiştirilmiş kopyaları kapsar.
+Lisans Alan bu lisansı başkasına devredemez.
+
+IP üzerindeki mülkiyet ve açıkça tanınmayan tüm haklar Lisans Verende kalır.
+Lisans Alan kendi katkıları üzerindeki haklarını korur.
+
+4. Garanti verilmemesi
+
+IP, HERHANGİ BİR GARANTİ VERİLMEKSİZİN "OLDUĞU GİBİ" SAĞLANIR. Lisans Veren,
+uygulanacak hukukun izin verdiği en geniş ölçüde, ticarete elverişlilik,
+belirli bir amaca uygunluk, üçüncü taraf haklarını ihlal etmeme ve hatasız
+çalışma dâhil olmak üzere açık, zımni veya kanundan doğan hiçbir garanti
+vermez.
+
+Test sonuçları ve örnekler herhangi bir tasarımda belirli bir performansı
+garanti etmez. Lisans Alan, ürünlerini doğrulamak ve kullanım amacına
+uygunluklarını sınamakla sorumludur.
+
+5. Sorumluluğun sınırlandırılması
+
+Uygulanacak hukukun izin verdiği en geniş ölçüde Lisans Veren, IP'den veya bu
+lisanstan doğan dolaylı, arızi, özel veya sonuç olarak ortaya çıkan
+zararlardan ya da kâr, gelir, veri, üretim veya iş kaybından sorumlu değildir.
+Lisans Verenin IP'den veya bu lisanstan doğan toplam sorumluluğu, Lisans
+Alanın IP için Lisans Verene ödediği tutarla sınırlıdır.
+
+Bu lisans, kanunun öngördüğü hâllerde kasıt veya ağır kusurdan doğan
+sorumluluk dâhil olmak üzere, uygulanacak hukukun taraflarca kaldırılmasına
+veya sınırlandırılmasına izin vermediği hiçbir hakkı, yükümlülüğü veya
+sorumluluğu ortadan kaldırmaz veya sınırlandırmaz.
+
+6. Uygulanacak hukuk ve yetki
+
+Bu lisans Türkiye Cumhuriyeti hukukuna tabidir. Bu lisanstan doğan
+uyuşmazlıklarda Ankara mahkemeleri ve icra daireleri yetkilidir.

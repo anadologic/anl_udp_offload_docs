@@ -1,5 +1,17 @@
 # AnadoLogic UDP/IPv4 Offload release notes
 
+## 1.0.1 · 30 December 2026
+
+This release adds a Vivado IP Catalog package and much stronger tests. The packet processing, register map and defaults are unchanged. Designs that use v1.0.0 do not need to be rebuilt.
+
+* **Vivado IP Catalog.** The AXI4-Lite wrapper is supplied as packaged IP with a configuration dialog and bus interfaces. It was placed and routed in nine AMD families. See the [package checks](reports/ip_catalog.md).
+* **Simulation in Vivado.** The regression now runs in Vivado XSim 2023.2 as well as QuestaSim. The core tests need no Questa license.
+* **Stronger tests.** The complete packet model also runs through the AXI4-Lite wrapper. 172 copies of the RTL each received one deliberate fault. The v1.0.0 tests rejected 99 of them. The new tests reject 165, and the other seven do not change what the core accepts or sends. They found no defect in the RTL. See the [verification report](reports/verification.md#injected-rtl-faults).
+* **License.** Individuals can now purchase the IP as well as organizations. The text states that projects, products, units, sites and locations are unlimited and that redistribution, resale and sharing are prohibited. It adds a limitation of liability and governing law. The [license](LICENSE) is published with the public documentation so it can be read before purchase.
+* **Compatibility.** The ports of the AXI4-Lite wrapper are now declared as `std_logic_vector` in place of equivalent subtypes. Existing instantiations compile unchanged. The Vivado scripts accept folder names that contain spaces.
+
+The board tests ran with v1.0.0 and were not repeated. All three board images were rebuilt from the v1.0.1 sources with the MAC releases v1.0.0 (10/100) and v1.0.1 (tri-speed). Their FPGA configuration data is identical to the original images.
+
 ## 1.0.0 · 29 December 2026
 
 [Product datasheet](docs/anl_udp_offload_datasheet.pdf) · [Integration](docs/native.md) · [Registers](docs/axil.md) · [Test results](reports/validation.md)

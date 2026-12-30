@@ -1,6 +1,6 @@
 test,result,simulation_ns,errors,warnings,check
-tb_arp,PASS,2306,0,0,"tb_arp replacement, expiry, unsolicited replies, blocked requests and routing"
-tb_axil,PASS,2415,0,0,"tb_axil independent channel order, stalls, byte enables, configuration, session and IRQ"
+tb_arp,PASS,13386,0,0,"tb_arp learning, replacement, lifetime, retries, timeout, reset and routing"
+tb_axil,PASS,169245,0,0,"tb_axil every register, byte enable, access error, channel order, session, causes and IRQ"
 tb_echo,PASS,11737765,0,0,"tb_echo 2625 UDP echoes and ARP, gigabit-paced ingress"
 tb_mac_RATE1000_MIXEDtrue,PASS,3603804,0,0,tb_mac RMII=false RGMII=false Mb/s=1000 512 UDP echoes interleaved with foreign and broadcast traffic
 tb_mac_RATE1000_RGMIItrue,PASS,59252,0,0,"tb_mac RMII=false RGMII=true Mb/s=1000 ARP, ping, UDP, negative CRC and checksum"
@@ -19,4 +19,5 @@ tb_mac_RATE10_RGMIItrue_MIXEDtrue,PASS,358091800,0,0,tb_mac RMII=false RGMII=tru
 tb_mac_RATE10_RMIIfalse,PASS,3511800,0,0,"tb_mac RMII=false RGMII=false Mb/s=10 ARP, ping, UDP, negative CRC and checksum"
 tb_mac_RATE10_RMIItrue,PASS,3434090,0,0,"tb_mac RMII=true RGMII=false Mb/s=10 ARP, ping, UDP, negative CRC and checksum"
 tb_mac_STRESStrue,PASS,3874876,0,0,"tb_mac 800 UDP echoes through 1 Gb/s GMII, minimum input IFG"
-tb_udp,PASS,22389265,0,0,"tb_udp packet model, 1473 lengths in each direction,6032 commands"
+tb_udp,PASS,22571105,0,0,"tb_udp packet model, 1473 lengths in each direction,6567 commands"
+tb_udp_WRAPtrue,PASS,22587675,0,0,"tb_udp AXI4-Lite wrapper, packet model,6567 commands"

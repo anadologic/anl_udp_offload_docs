@@ -2,13 +2,13 @@
 
 **Send and receive UDP datagrams directly from FPGA logic.** The application provides a destination IP address, UDP ports, length and payload. The engine handles address resolution, Ethernet framing above the MAC, IPv4 and UDP checksums, destination filtering and replies to ping.
 
-`anl_udp_offload` · **Version 1.0.0** · 29 December 2026
+`anl_udp_offload` · **Version 1.0.1** · 30 December 2026 · [Commercial license](LICENSE)
 
 [Product datasheet (PDF)](docs/anl_udp_offload_datasheet.pdf) · [Release notes](CHANGELOG.md)
 
-[Native integration](docs/native.md) · [AXI4-Lite registers](docs/axil.md) · [Verification and timing](reports/verification.md) · [Hardware validation](reports/validation.md)
+[Native integration](docs/native.md) · [AXI4-Lite registers](docs/axil.md) · [Verification and timing](reports/verification.md) · [Hardware validation](reports/validation.md) · [Vivado IP Catalog](reports/ip_catalog.md)
 
-All 21 Questa tests passed. The [hardware tests](reports/validation.md) covered UDP echo, mixed Ethernet traffic and Windows sockets on Nexys A7 and AXKU3. AX7101 GMII/MII coverage is limited to simulation and routed timing. Sustained throughput has not been measured.
+All 22 tests passed in QuestaSim and Vivado XSim. The core tests rejected 165 of [172 injected faults](reports/verification.md#injected-rtl-faults), and the other seven do not change the function. The [hardware tests](reports/validation.md) covered UDP echo, mixed Ethernet traffic and Windows sockets on Nexys A7 and AXKU3. AX7101 GMII/MII coverage is limited to simulation and routed timing. Sustained throughput has not been measured.
 
 ![UDP transmit and receive paths between the application and a separately supplied Ethernet MAC](docs/images/architecture.svg)
 
@@ -31,6 +31,7 @@ Select a photo for the original image or a board name for the measured results. 
 | Status | Events and counters | Counters, sticky causes and interrupt |
 | Default packet storage | 2 × 2 KiB in each direction plus ICMP memory | Same |
 | Processor | Optional | A bus master configures registers |
+| Vivado IP Catalog | No, VHDL source | Yes, [checked in nine AMD families](reports/ip_catalog.md) |
 
 Both variants are vendor-independent VHDL-93. The reference designs use the [10/100 Ethernet MAC](https://github.com/anadologic/anl_ethernet_10_100_docs) or the [tri-speed Ethernet MAC](https://github.com/anadologic/anl_ethernet_10_100_1000_docs). The MAC is a separate component.
 
@@ -42,6 +43,10 @@ Both variants are vendor-independent VHDL-93. The reference designs use the [10/
 - Static IP, subnet and gateway with an eight-entry ARP cache by default. Retry count, interval and expiry are configurable.
 - Untagged Ethernet, fixed IPv4 headers and unfragmented packets. No DHCP, multicast, jumbo frames, IPv6 or TCP in this profile.
 
-The public repository contains interface documentation and engineering results. Commercial RTL, scripts, examples and verification sources are supplied separately.
+## Commercial package
+
+The licensed package includes the VHDL-93 source, a Vivado IP Catalog package, self-checking tests, build scripts, the board examples and the PC test programs. The Ethernet MACs used by the board examples are separate products. Individuals and organizations can purchase the IP. The purchaser may use and modify it indefinitely, with no limit on projects, products, units, sites or locations, and may sell finished products that contain it.
+
+The IP itself may not be redistributed, resold or shared with any other party. Read the complete [commercial license](LICENSE) before purchase. It disclaims warranties and limits liability to the extent permitted by law. This public repository contains documentation and test results.
 
 [Documentation notice](NOTICE.md) · [AnadoLogic](https://www.anadologic.com/) · [Contact engineering](mailto:info@anadologic.com)
